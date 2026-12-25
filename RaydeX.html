@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080c18">
+    <title>RaymonX Vr </title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    body{
+        background: #080c18;
+        color: #fff;
+        min-height: 100vh;
+    }
+    button,input,textarea{
+        font:inherit}
+    button{
+        cursor:pointer
+    }
+    .app{
+    max-width:1150px;
+    margin:auto;
+    min-height:100vh
+}
+    header{
+    height:72px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#15066d;
+    border-bottom:1px solid #dee2e7;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 17px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    color:#e0dfec;
+    white-space: nowrap;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 600px;
+    border: 2px solid ;
+    border-radius: 30px;
+    overflow: hidden;
+    background: white;
+}
+
+.search input {
+    border: none;
+    outline: none;
+    padding: 13px 18px;
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.search button {
+    background: #1607e0;
+    color: white;
+    border: none;
+    padding: 0 23px;
+    cursor: pointer;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.nav-btn {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+}
+
+.cart-count {
+    background: #0c5aec;
+    color: white;
+    padding: 3px 7px;
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    padding: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-top: 1px solid #eee;
+}
+
+.categories span {
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.categories span:hover {
+    color: #763bff;
+}
+.hero {
+    margin: 25px auto;
+    max-width: 1400px;
+    width: 92%;
+    min-height: 310px;
+    border-radius: 15px;
+    background:
+      linear-gradient(90deg,#2600ff,#763bff),
+      center/cover;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 50px;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+.shop-now {
+    background:#040135;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 14px 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.shop-now:hover {
+    background: #0c5aec;
+}
+
+    .logs{
+    font-size:25px;
+    font-weight:1000;
+    letter-spacing:2px;
+    color:#00e5ff
+}
+
+    .logs span{
+    color:white
+}
+.features {
+    max-width: 1300px;
+    margin: 25px auto;
+    padding: 0 4%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.feature {
+    background: #fff5f0;
+    border-radius: 10px;
+    padding: 20px 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.feature strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #0c5aec;
+    font-size: 16px;
+}
+
+.feature span{
+    color: black;
+}
+
+.section {
+    max-width: 1400px;
+    margin: 45px auto;
+    padding: 0 4%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 10px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+}
+
+.section-heading select {
+    padding: 9px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.product {
+    border: 1px solid #eee;
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+    transition: .2s;
+    background: white;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000012;
+}
+
+.product-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #f5f5f5;
+}
+
+.discount {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #0c5aec;
+    color: white;
+    padding: 5px 8px;
+    font-size: 11px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    background: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.heart.active {
+    color: red;
+}
+
+.product-info {
+    padding: 13px;
+}
+
+.product-info h3 {
+    font-size: 14px;
+    height: 36px;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.rating {
+    color: #f5a623;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.price {
+    font-weight: bold;
+    color: #0c5aec;
+    font-size: 19px;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 12px;
+    margin-left: 5px;
+}
+
+.add-cart {
+    width: 100%;
+    background: #0c5aec;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 6px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-cart:hover {
+    background: #e9470c;
+}
+
+.empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #777;
+}
+
+.promo {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    margin: 50px 0;
+}
+
+.promo h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.promo p {
+    margin-bottom: 20px;
+    color: #ddd;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    padding: 45px 5%;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+footer h3 {
+    color: #0c5aec;
+    margin-bottom: 15px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 2;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding-top: 20px;
+    margin-top: 30px;
+    font-size: 12px;
+}
+
+/* CART DRAWER */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0008;
+    z-index: 200;
+    display: none;
+}
+
+.overlay.show {
+    display: block;
+}
+
+.cart-panel {
+    position: fixed;
+    right: -450px;
+    top: 0;
+    height: 100%;
+    width: min(420px, 100%);
+    background: white;
+    z-index: 201;
+    padding: 22px;
+    transition: .3s;
+    overflow-y: auto;
+}
+
+.cart-panel.show {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.close {
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.cart-item {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+    padding: 13px 0;
+}
+
+.cart-item img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-details {
+    flex: 1;
+}
+
+.cart-details h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.qty {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.qty button {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 3px 9px;
+    cursor: pointer;
+}
+
+.remove {
+    color: red;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.checkout {
+    width: 100%;
+    padding: 15px;
+    background: #0c5aec;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #040555;
+    color: white;
+    padding: 15px 22px;
+    border-radius: 8px;
+    z-index: 300;
+    display: none;
+}
+
+.toast.show {
+    display: block;
+}
+
+.profile{
+    width:39px;
+    height:39px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#2600ff,#763bff);
+    font-size:21px
+}
+    #comp{
+    position:fixed;inset:0;
+    z-index:100;background:#070b16;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:opacity .5s;
+}
+    .comp-logo{
+    font-size:43px;
+    letter-spacing:5px;
+    font-weight:1000;
+    color:#e5f4f7;
+    text-shadow:0 0 30px #0004ff88
+}
+    .comp-sub {
+    color:#8fa3c1;
+    margin-top:12px;
+    letter-spacing:3px;
+    font-size:11px
+}
+    .loader{
+    height:4px;
+    width:130px;
+    background:#cbcfd6;
+    margin-top:30px;
+    border-radius:9px;
+    overflow:hidden
+}
+.loader:after{
+content:"";
+display:block;
+height:100%;
+background:#1607e0;
+animation:load 1.8s forwards
+}
+@keyframes load{
+from{width:0}to{width:100%}
+}
+@media(max-width: 650px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 13px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .categories {
+        justify-content: flex-start;
+        gap: 20px;
+    }
+
+    .hero {
+        min-height: 280px;
+        padding: 25px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    
+</style>
+<body>
+   <div id="comp">
+    <div class="comp-logo">Raymon<span style="color: blue;">X</span></div>
+    <div class="comp-sub">YOUR VR UNIVERSE</div>
+    <div class="loader"></div>
+   </div> 
+
+   
+<header>
+    <div class="navbar">
+
+        <div class="logo">Raymon<span style="color: blue;">X</span></div>
+
+        <div class="search">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+            >
+            <button onclick="searchProducts()">🔍</button>
+        </div>
+
+        <div class="nav-actions">
+            <div class="nav-btn" onclick="showToast('Welcome to RaymonX VR!')">
+                👤 Account
+            </div>
+
+            <div class="nav-btn" onclick="openCart()">
+                🛒 Cart
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="categories">
+        <span onclick="filterCategory('All')">All Products</span>
+        <span onclick="filterCategory('Electronics')">Electronics</span>
+        <span onclick="filterCategory('Fashion')">Fashion</span>
+        <span onclick="filterCategory('Shoes')">Shoes</span>
+        <span onclick="filterCategory('Watches')">Watches</span>
+        <span onclick="filterCategory('Bags')">Bags</span>
+        <span onclick="filterCategory('Home')">Home & Living</span>
+        <span onclick="filterCategory('Beauty')">Beauty</span>
+    </div>
+</header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>SHOP MORE. <br> SAVE MORE.</h1>
+             <p>
+            Discover amazing products, incredible deals
+            and everything you love in one place.
+        </p>
+         <button class="shop-now"
+            onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+            SHOP NOW →
+        </button>
+        </div>
+    </section>
+
+    <div class="features">
+    <div class="feature">
+        <strong>🚚 Fast Delivery</strong>
+       <span>Convenient delivery options</span> 
+    </div>
+
+    <div class="feature">
+        <strong>💰 Great Prices</strong>
+       <span>Shop for less</span> 
+    </div>
+
+    <div class="feature">
+        <strong>🔒 Secure Shopping</strong>
+       <span>Shop with confidence</span>
+    </div>
+
+    <div class="feature">
+        <strong>🎁 Special Deals</strong>
+       <span>Amazing product offers</span> 
+    </div>
+</div>
+  
+<section class="section" id="shop">
+
+    <div class="section-heading">
+        <h2 id="sectionTitle">🔥 Featured Products</h2>
+
+        <select id="sortSelect" onchange="sortProducts()">
+            <option value="default">Recommended</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <div class="products" id="productGrid"></div>
+
+</section>
+<section class="promo">
+    <h2>BIG DEALS. SMALL PRICES.</h2>
+    <p>Find your next favourite product at RaymonX VR.</p>
+    <button class="shop-now"
+        onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+        EXPLORE PRODUCTS
+    </button>
+</section>
+
+<footer>
+    <div class="footer-grid">
+
+        <div>
+            <h3>RaymonX VR</h3>
+            <p>Your everyday online shopping destination.</p>
+        </div>
+
+        <div>
+            <h3>Customer Service</h3>
+            <p>Contact Us</p>
+            <p>Shipping Information</p>
+            <p>Returns & Refunds</p>
+        </div>
+
+        <div>
+            <h3>About Us</h3>
+            <p>About RaymonX</p>
+            <p>Privacy Policy</p>
+            <p>Terms & Conditions</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 RaymonX VR. All Rights Reserved.
+    </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h2>🛒 Your Shopping Cart</h2>
+        <button class="close" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">₦0</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        PROCEED TO CHECKOUT
+    </button>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+   <script>
+    window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  const comp=document.getElementById("comp");
+  comp.style.opacity="0";
+  setTimeout(()=>comp.remove(),500);
+ },1900);
+});
+
+const products = [
+    {
+        id: 1,
+        name: "Premium Wireless Headphones",
+        category: "Electronics",
+        price: 18500,
+        old: 25000,
+        image: "Gemini_Generated_Image_pm10vopm10vopm10.jpg"
+    },
+    {
+        id: 2,
+        name: "PS2",
+        category: "Games",
+        price: 12500,
+        old: 18000,
+        image: "Gemini_Generated_Image_ybj954ybj954ybj9.jpg"
+    },
+    {
+        id: 3,
+        name: "Stylish Sports Sneakers",
+        category: "Shoes",
+        price: 22000,
+        old: 30000,
+        image: "Gemini_Generated_Image_ybj954ybj954ybj9.jpg"
+    },
+    {
+        id: 4,
+        name: "Luxury Fashion Handbag",
+        category: "Bags",
+        price: 16500,
+        old: 23000,
+        image: "Gemini_Generated_Image_ybj954ybj954ybj9.jpg"
+    },
+    {
+        id: 5,
+        name: "Modern Digital Camera",
+        category: "Electronics",
+        price: 85000,
+        old: 110000,
+        image: "Gemini_Generated_Image_pm10vopm10vopm10.jpg"
+    },
+    {
+        id: 6,
+        name: "Designer Sunglasses",
+        category: "Fashion",
+        price: 7500,
+        old: 11000,
+        image: "RXI Innovation CEO Portrait.png"
+    },
+    {
+        id: 7,
+        name: "Comfortable Casual Hoodie",
+        category: "Fashion",
+        price: 14000,
+        old: 20000,
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"
+    },
+    {
+        id: 8,
+        name: "Modern Home Lamp",
+        category: "Home",
+        price: 19500,
+        old: 26000,
+        image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"
+    },
+    {
+        id: 9,
+        name: "Luxury Perfume",
+        category: "Beauty",
+        price: 11000,
+        old: 16000,
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"
+    },
+    {
+        id: 10,
+        name: "Modern Travel Backpack",
+        category: "Bags",
+        price: 17500,
+        old: 25000,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+    },
+    {
+        id: 11,
+        name: "Smartphone",
+        category: "Electronics",
+        price: 180000,
+        old: 220000,
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+    },
+    {
+        id: 12,
+        name: "Elegant Women's Shoes",
+        category: "Shoes",
+        price: 18500,
+        old: 24000,
+        image: "Gemini_Generated_Image_22f6mr22f6mr22f6.jpg"
+    },
+    {
+        id: 13,
+        name: "Wireless Gaming Controller",
+        category: "Electronics",
+        price: 27000,
+        old: 35000,
+        image: "RXI Innovation CEO Portrait.png"
+    },
+    {
+        id: 14,
+        name: "Modern Leather Wallet",
+        category: "Fashion",
+        price: 8500,
+        old: 12000,
+        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500"
+    },
+    {
+        id: 15,
+        name: "",
+        category: "Beauty",
+        price: 13500,
+        old: 19000,
+        image: "Gemini_Generated_Image_22f6mr22f6mr22f6.jpg"
+    }
+];
+
+// SHOPPING DATA
+
+let cart = JSON.parse(localStorage.getItem("raydexCart")) || [];
+let wishlist = JSON.parse(localStorage.getItem("raydexWishlist")) || [];
+let currentProducts = [...products];
+
+function money(amount) {
+    return "₦" + amount.toLocaleString("en-NG");
+}
+
+function displayProducts(items) {
+
+    const grid = document.getElementById("productGrid");
+
+    if (items.length === 0) {
+        grid.innerHTML = '<div class="empty">No products found. Try another search.</div>';
+        return;
+    }
+
+    grid.innerHTML = items.map(product => {
+
+        const discount = Math.round(
+            (1 - product.price / product.old) * 100
+        );
+
+        return `
+            <div class="product">
+
+                <div class="discount">-${discount}% OFF</div>
+
+                <button class="heart ${wishlist.includes(product.id) ? 'active' : ''}"
+                    onclick="toggleWishlist(${product.id})">
+                    ${wishlist.includes(product.id) ? '♥' : '♡'}
+                </button>
+
+                <img
+                    class="product-image"
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    onerror="this.src='https://placehold.co/500x400?text=RAYDEX+PRODUCT'"
+                >
+
+                <div class="product-info">
+
+                    <h3>${product.name}</h3>
+
+                    <div class="rating">★★★★★ <span style="color:#777">4.8</span></div>
+
+                    <div>
+                        <span class="price">${money(product.price)}</span>
+                        <span class="old-price">${money(product.old)}</span>
+                    </div>
+
+                    <button class="add-cart"
+                        onclick="addToCart(${product.id})">
+                        ADD TO CART
+                    </button>
+
+                </div>
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+// ADD TO CART
+
+function addToCart(id) {
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: id,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    updateCart();
+    showToast("Product added to your cart!");
+}
+
+// SAVE CART
+
+function saveCart() {
+    localStorage.setItem("raydexCart", JSON.stringify(cart));
+}
+
+// UPDATE CART
+
+function updateCart() {
+
+    const count = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+    );
+
+    document.getElementById("cartCount").textContent = count;
+
+    const container = document.getElementById("cartItems");
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your cart is empty. Start shopping!</p>";
+    } else {
+
+        container.innerHTML = cart.map(item => {
+
+            const product = products.find(p => p.id === item.id);
+
+            if (!product) return "";
+
+            return `
+                <div class="cart-item">
+
+                    <img src="${product.image}"
+                        alt="${product.name}"
+                        onerror="this.src='https://placehold.co/100?text=Product'">
+
+                    <div class="cart-details">
+
+                        <h4>${product.name}</h4>
+
+                        <strong>${money(product.price)}</strong>
+
+                        <div class="qty">
+                            <button onclick="changeQuantity(${product.id},-1)">−</button>
+
+                            ${item.quantity}
+
+                            <button onclick="changeQuantity(${product.id},1)">+</button>
+
+                            <button class="remove"
+                                onclick="removeFromCart(${product.id})">
+                                Remove
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    const total = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+    }, 0);
+
+    document.getElementById("cartTotal").textContent = money(total);
+}
+
+// CHANGE QUANTITY
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    saveCart();
+    updateCart();
+}
+
+// REMOVE PRODUCT
+
+function removeFromCart(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    saveCart();
+    updateCart();
+
+    showToast("Product removed.");
+}
+
+// OPEN CART
+
+function openCart() {
+    document.getElementById("cartPanel").classList.add("show");
+    document.getElementById("overlay").classList.add("show");
+}
+
+// CLOSE CART
+
+function closeCart() {
+    document.getElementById("cartPanel").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+}
+
+// SEARCH
+
+function searchProducts() {
+
+    const query = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const results = products.filter(product =>
+        product.name.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query)
+    );
+
+    document.getElementById("sectionTitle").textContent =
+        query ? "Search Results" : "🔥 Featured Products";
+
+    currentProducts = results;
+
+    displayProducts(results);
+
+    document.getElementById("shop").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+document.getElementById("searchInput")
+.addEventListener("input", searchProducts);
+
+// CATEGORY FILTER
+
+function filterCategory(category) {
+
+    document.getElementById("searchInput").value = "";
+
+    if (category === "All") {
+        currentProducts = [...products];
+    } else {
+        currentProducts = products.filter(
+            product => product.category === category
+        );
+    }
+
+    document.getElementById("sectionTitle").textContent =
+        category === "All" ? "🔥 Featured Products" : category;
+
+    sortProducts();
+
+    document.getElementById("shop").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// SORT PRODUCTS
+
+function sortProducts() {
+
+    const sort = document.getElementById("sortSelect").value;
+
+    let sorted = [...currentProducts];
+
+    if (sort === "low") {
+        sorted.sort((a,b) => a.price - b.price);
+    }
+
+    if (sort === "high") {
+        sorted.sort((a,b) => b.price - a.price);
+    }
+
+    displayProducts(sorted);
+}
+
+// WISHLIST
+
+function toggleWishlist(id) {
+
+    if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+        showToast("Removed from wishlist");
+    } else {
+        wishlist.push(id);
+        showToast("Added to wishlist!");
+    }
+
+    localStorage.setItem(
+        "raydexWishlist",
+        JSON.stringify(wishlist)
+    );
+
+    displayProducts(currentProducts);
+}
+
+// TOAST MESSAGE
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+// CHECKOUT
+
+function checkout() {
+
+    if (cart.length === 0) {
+        showToast("Your cart is empty!");
+        return;
+    }
+
+    alert(
+        "Thank you for shopping at RaymonX VR!\n\n" +
+        "Your cart is ready for checkout.\n\n" +
+        "Online payment and order processing must be connected before real purchases can be completed."
+    );
+}
+
+// INITIALIZE WEBSITE
+
+displayProducts(products);
+updateCart();
+
+
+
+</script>
+</body>
+
+</html>
